@@ -1,0 +1,43 @@
+{
+  "username": "RafiMandO",
+  "name_lines": ["AHSAN", "AL RAFI"],
+  "welcome": "Welcome to my GitHub",
+  "typing": ["Aspiring Software Engineer", "Computer Science Student"],
+  "about": {
+    "text": "I'm a Computer Science and Engineering student at American International University-Bangladesh. I write Python and C# first, then C++ and Java, and I like taking a problem from a rough idea to software that works.",
+    "facts": [
+      ["University", "AIUB"],
+      ["Based in", "Dhaka, Bangladesh"],
+      ["Graduating", "2027"],
+      ["Open to", "Internships and jobs"]
+    ],
+    "interests": ["Software Development", "Problem Solving", "Web Development", "Artificial Intelligence", "Computer Graphics"]
+  },
+  "skills": [
+    ["Programming languages", [["python", "Python"], ["cplusplus", "C++"], ["java", "Java"], ["csharp", "C#"]]],
+    ["Web and database", [["html5", "HTML"], ["css3", "CSS"], ["javascript", "JavaScript"], ["mysql", "MySQL"]]],
+    ["Tools", [["git", "Git"], ["github", "GitHub"], ["vscode", "VS Code"]]]
+  ],
+  "projects": [
+    {
+      "id": "portfolio",
+      "name": "Portfolio website",
+      "text": "My personal site: an interactive 3D scene, project previews you can try, and a contact form.",
+      "stack": ["React", "three.js", "Vite", "CSS"],
+      "art": "code"
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe Management System",
+      "text": "A web app for running a cafe, with separate admin, manager and customer dashboards. Covers the menu, stock, orders and reviews.",
+      "stack": ["PHP", "MySQL", "CSS"],
+      "art": "cup"
+    }
+  ],
+  "learning": [
+    ["Web Development", "Next: an event booking site with a seat map", ["PHP", "MySQL"]],
+    ["Software Development", "Next: a desktop library manager", ["C#", "SQL Server"]],
+    ["Problem Solving", "Next: an expense tracker with monthly summaries", ["Python"]]
+  ],
+  "footer": "Thanks for stopping by"
+}

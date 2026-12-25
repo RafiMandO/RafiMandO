@@ -1,0 +1,36 @@
+name: Update profile graphics
+
+# Redraws the README graphics with live GitHub numbers.
+# Runs every day, when profile.json or the scripts change, or by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "17 1 * * *" # 07:17 in Dhaka
+  push:
+    paths: [profile.json, "scripts/**", .github/workflows/profile.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-${{ github.ref }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Draw graphics
+        run: python3 scripts/build.py --stats
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The images go to their own branch, as one commit that is replaced each time.
+      # This keeps automatic commits out of main.
+      - name: Publish graphics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --force assets
+          commit=$(git commit-tree "$(git write-tree --prefix=assets/)" -m "Update profile graphics")
+          git push --force origin "$commit:refs/heads/graphics"
