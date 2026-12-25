@@ -262,8 +262,8 @@ SOLID_CSS = ("@keyframes sway{from{transform:translateX(calc(var(--d)*-1))}to{tr
 def halo(polys, color, widest, opacity):
     """Neon glow made of stacked soft strokes. Much lighter to animate than a blur."""
     d = path(polys)
-    return "".join(f'<path d="{d}" fill="none" stroke="{color}" stroke-linejoin="round" stroke-width="{n(widest * (i / 22) ** 1.4)}" stroke-opacity="{opacity}"/>'
-                   for i in range(22, 1, -1))
+    return "".join(f'<path d="{d}" fill="none" stroke="{color}" stroke-linejoin="round" stroke-width="{n(widest * (i / 14) ** 1.4)}" stroke-opacity="{opacity}"/>'
+                   for i in range(14, 1, -1))
 
 
 # ---------------------------------------------------------------- panels
@@ -288,10 +288,10 @@ def hero(w):
         y += cap + (48 if big else 29)
     glow = ""
     for i, (polys, box) in enumerate(boxes):
-        d, b = extrude(polys, f"n{i}", box, 24 if big else 16, 1.25 if big else 1.1, 17 if big else 9, 5 if big else 3)
+        d, b = extrude(polys, f"n{i}", box, 18 if big else 13, 1.65 if big else 1.35, 17 if big else 9, 5 if big else 3)
         defs.append(d)
         body.append(b)
-        glow += halo(polys, (CYAN, VIOLET)[i % 2], 78 if big else 42, .021)
+        glow += halo(polys, (CYAN, VIOLET)[i % 2], 78 if big else 42, .034)
     base = y + (12 if big else 8)
 
     # floor: perspective grid that fades toward the horizon
@@ -339,12 +339,12 @@ def hero(w):
     css += "@media (prefers-reduced-motion:reduce){.t0{transform:translateX(" + n(len(lines[0]) * cw) + "px)}}"
     css += (SOLID_CSS + "@keyframes star{50%{opacity:.15}}.star{animation:star 5s ease-in-out infinite}"
             "@keyframes pulse{50%{opacity:.35}}.pulse{animation:pulse 2s ease-in-out infinite}"
-            "@keyframes glow{from{opacity:.65}to{opacity:1}}.glow{animation:glow 3.4s ease-in-out infinite alternate}")
+            )
     name = " ".join(CFG["name_lines"]).title()
     return svg(w, h, f"{name}. {' and '.join(lines)}.",
                f'<g clip-path="url(#round)"><g stroke="url(#fl)" stroke-width="1" fill="none">{grid}</g>{stars}'
                f'<ellipse cx="{w/2}" cy="{n(base - 6)}" rx="{n(span*.62)}" ry="{26 if big else 16}" fill="url(#gv)"/>'
-               f'<g class="glow">{glow}</g></g>{welcome}{"".join(body)}{typed}', "".join(defs), css)
+               f'{glow}</g>{welcome}{"".join(body)}{typed}', "".join(defs), css)
 
 
 def about(w):
@@ -432,7 +432,7 @@ def project(w, pr):
         polys = flatten(s, cx - tw / 2, cy + size * .28, size)
         box = (cx - tw / 2, cy - size * .4, cx + tw / 2, cy + size * .4)
     d, solid = extrude(polys, "p", box, 13, 1.1, 8, 3)
-    body = tile(ax, ay, aw, ah, 16) + halo(polys, BLUE, 44, .026) + solid + title + para + c
+    body = tile(ax, ay, aw, ah, 16) + halo(polys, BLUE, 44, .042) + solid + title + para + c
     return svg(w, h, f"{pr['name']}. {pr['text']} Built with {', '.join(pr['stack'])}.", body, d, SOLID_CSS)
 
 
@@ -564,7 +564,9 @@ def day(d, year=False):
 
 
 def span(run):
-    return f"{day(run[1])} – {day(run[2], True)}" if run[0] else "No streak right now"
+    if not run[0]:
+        return "No streak right now"
+    return day(run[2], True) if run[0] == 1 else f"{day(run[1])} – {day(run[2], True)}"
 
 
 def figures(w, title, items, alt):
@@ -710,7 +712,7 @@ def draw_stats(data):
     both("streak", figures, "Contribution streak", [
         (unit(cur[0]), "Current streak", span(cur)), (unit(best[0]), "Longest streak", span(best) if best[0] else "Not started"),
         (unit(active), "Active days", since)],
-        f"Contribution streak: current {cur[0]} days, longest {best[0]} days.")
+        f"Contribution streak: current {unit(cur[0])}, longest {unit(best[0])}.")
     both("languages", languages, data["langs"])
     both("activity", activity, data)
 
