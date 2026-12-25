@@ -1,0 +1,4 @@
+glyphs.json: letter outlines from Archivo (Omnibus-Type) and JetBrains Mono (JetBrains),
+both under the SIL Open Font License 1.1, https://openfontlicense.org
+icons/: Devicon (MIT, https://devicon.dev) and Simple Icons (CC0, https://simpleicons.org).
+Logos belong to their owners.
